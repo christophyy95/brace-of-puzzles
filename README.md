@@ -1,0 +1,15 @@
+# Two a day
+
+Two small daily puzzles, the same for everyone. New ones arrive at midnight.
+
+- **Sixteen**: place 16 number tiles on a 4 x 4 board, one at a time, and score pairs, sets and runs in every row and column.
+- **Snowball**: start with a three-letter word, then add one letter and rearrange to make a longer one. British spellings, up to 10 letters.
+
+Play at https://christophyy95.github.io/two-a-day/
+
+## How it works
+
+It is one static page (`index.html`) with no server, accounts or tracking. The date picks the day's puzzles, and scores are kept in each player's own browser.
+
+- `words.json`: the Snowball starting words and accepted words, built from SCOWL (see `words-licence.txt`)
+- `fonts/`: Rubik and Fredoka, under the SIL Open Font Licence
