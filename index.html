@@ -166,7 +166,8 @@ header{display:flex;align-items:center;gap:12px}header p{flex:1;font-weight:500}
 #keys small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:3px}
 #keys .own{background:var(--snow);color:var(--navy)}#keys .own small{color:#3d539f}#keys button:disabled{opacity:.28;cursor:default}#keys .hint{outline:3px solid var(--red);outline-offset:-3px}
 #keys .wide{flex:1.6 1 0;max-width:80px;font-size:15px;text-transform:none}#keys #enter{background:var(--red);color:#1b0508}
-.acts{display:flex;gap:8px;margin-top:12px;align-items:center}.acts p{flex:1;font-size:15px}
+.acts{display:flex;gap:8px;margin-top:12px;align-items:center}.acts p{flex:1;font-size:16px;font-weight:500;line-height:1.15;display:flex;align-items:center;gap:8px;min-height:48px;border-radius:14px}.acts p b{font-size:34px;line-height:1;font-weight:700}
+.acts p.last{background:var(--red);color:#1b0508;padding:4px 10px;font-weight:600}
 #load{text-align:center;padding:24px}#gamebox[hidden]{display:none}
 </style>
 <p id="load">Fetching the word list…</p>
@@ -344,14 +345,14 @@ function draw(){
   let pl=[...w],h='';for(let i=0;i<=n;i++){const c=typed[i];let k='';if(c){const j=pl.indexOf(c);if(j>=0){pl.splice(j,1);k='f'}else k='x'}h+=`<span class="${k}">${c||''}</span>`}$('slots').innerHTML=h;
   for(const c of AZ){const b=$('k-'+c),own=pool.includes(c);b.className=(own?'own':'')+(G.hint===c&&!x?' hint':'');b.disabled=typed.length>n||(!own&&!!x)}
   $('enter').disabled=typed.length!==n+1;$('del').disabled=!typed;
-  $('lives').textContent=`${LIVES-G.misses} wrong ${LIVES-G.misses===1?'guess':'guesses'} left`;
+  const left=LIVES-G.misses;$('lives').innerHTML=`<b>${left}</b> <span>wrong ${left===1?'guess':'guesses'} left</span>`;$('lives').className=left===1?'last':'';
   $('hint').disabled=!!G.hint||!ways;$('hint').style.opacity=$('hint').disabled?.4:1;$('stop').textContent=sure?'End my run?':"I'm stuck";
 }
 let sure=false;
 function press(c){if(G.done||$('gamebox').hidden)return;sure=false;note='';const n=last().length,{pool,x}=extra();
   if(c==='del')typed=typed.slice(0,-1);else if(c==='enter')return submit();else if(typed.length<=n&&(pool.includes(c)||!x))typed+=c;draw()}
 function submit(){const w=last();if(typed.length!==w.length+1)return;const k=kOf(typed);
-  if(!(every.get(k)||[]).concat(rarer.get(k)||[]).includes(typed)){G.misses++;note=`${typed.toUpperCase()} isn't in the word list.`;typed='';$('slots').className='';void $('slots').offsetWidth;$('slots').className='no';if(G.misses>=LIVES){G.done=true;G.why='That was your fifth wrong guess.'}keep();draw();if(G.done)finish(true);return}
+  if(!(every.get(k)||[]).concat(rarer.get(k)||[]).includes(typed)){G.misses++;note=`${typed.toUpperCase()} isn't in the word list.${G.misses===LIVES-1?' Last chance: one more wrong guess ends your run.':''}`;typed='';$('slots').className='';void $('slots').offsetWidth;$('slots').className='no';if(G.misses>=LIVES){G.done=true;G.why='That was your fifth wrong guess.'}keep();draw();if(G.done)finish(true);return}
   const c=added(w,typed),p=gain(typed.length,c);G.words.push(typed);G.hint=null;G.score=scoreOf(G);typed='';note=`+${p}! `;
   const now=last(),any=grow(every,kOf(now)).length,rare=grow(rarer,kOf(now)).length;
   if(now.length>=MAX){G.done=true;G.why='Ten letters: a full-size snowball!'}else if(!any&&!rare){G.done=true;G.why=`Nothing grows from ${now.toUpperCase()}. Dead end!`}
