@@ -9,7 +9,7 @@ Play at https://christophyy95.github.io/two-a-day/
 
 ## How it works
 
-It is one static page (`index.html`) with no server, accounts or tracking. The date picks the day's puzzles, and scores are kept in each player's own browser.
+It is one static page (`index.html`) with no accounts, cookies, ads or tracking. The date picks the day's puzzles, and scores are kept only in each player's own browser, where **Clear my scores** on the front screen deletes them. GitHub hosts the site and logs visitors' IP addresses for security.
 
 - `words.json`: the Snowball starting words and accepted words, built from SCOWL (see `words-licence.txt`)
 - `fonts/`: Rubik and Fredoka, under the SIL Open Font Licence

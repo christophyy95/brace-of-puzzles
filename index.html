@@ -42,6 +42,9 @@ body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-
 #home .both{background:#1c1230;color:#fff;padding:20px;display:grid;gap:12px;justify-items:start}#home .both[hidden]{display:none}#home .both h2{font-size:24px;line-height:1.1}
 #home textarea{width:100%;max-width:520px;resize:none;border:0;border-radius:14px;padding:14px;background:#33215e;color:#fff;font:inherit;line-height:1.5}
 #home .both button{min-height:48px;border:0;border-radius:14px;padding:10px 22px;background:#ffcf33;color:#1c1230;font:700 17px Rubik,system-ui,sans-serif;cursor:pointer}
+#home footer{background:#1c1230;color:#d9cff2;padding:20px 20px 28px;display:grid;gap:12px;justify-items:start;font-size:15px;border-top:1px solid #43326b}#home footer p{max-width:68ch}#home footer a{color:#fff}#home footer b{color:#fff}
+#home footer button{min-height:44px;border:2px solid #8f7fc0;border-radius:14px;background:none;color:#fff;padding:6px 16px;font:500 15px Rubik,system-ui,sans-serif;cursor:pointer}#home footer button:disabled{opacity:.6;cursor:default}
+#home :is(footer,.both) :focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
 </style>
 <div id="home">
 <div class="top"><h1>Two a day</h1><p>Two quick puzzles, the same for everyone. New ones arrive at midnight.</p></div>
@@ -50,6 +53,11 @@ body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-
 <a class="b" href="#snowball"><svg viewBox="0 0 400 270" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14276b"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient><radialGradient id="hsb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9cdf6"/></radialGradient></defs><rect width="400" height="270" fill="url(#hsky)"/><g fill="#fff"><circle cx="230" cy="30" r="2"/><circle cx="372" cy="46" r="2"/><circle cx="196" cy="70" r="1.4"/><circle cx="262" cy="16" r="1.4"/><circle cx="386" cy="110" r="1.6"/></g><path d="M0 200Q90 150 190 190T400 170V270H0Z" fill="#3d56bd"/><path d="M400 196Q300 200 220 232T0 262V270H400Z" fill="#f3f8ff"/><g transform="translate(312 148) scale(1.15)"><circle r="50" fill="url(#hsb)"/><path d="M-43-26Q-36-62 0-64Q36-62 43-26Z" fill="#ff4d5e"/><rect x="-48" y="-32" width="96" height="15" rx="7" fill="#fff"/><circle cy="-68" r="11" fill="#fff"/><circle cx="-15" r="5" fill="#0d1a4d"/><circle cx="17" r="5" fill="#0d1a4d"/><path d="M-13 15Q1 28 15 15" fill="none" stroke="#0d1a4d" stroke-width="4" stroke-linecap="round"/><circle cx="-27" cy="11" r="6" fill="#ffb3c0"/><circle cx="29" cy="11" r="6" fill="#ffb3c0"/></g></svg><h2>Snowball</h2><p>Add a letter, shuffle, and grow a longer word.</p><b id="st-snowball">Play today's</b></a>
 </div>
 <section class="both" id="both" hidden><h2>Both done. Send your friend the damage.</h2><textarea id="bothtext" readonly rows="7" aria-label="Both results to share"></textarea><button id="bothcopy">Copy both results</button></section>
+<footer>
+<p><b>Privacy:</b> your scores are saved only on this device. This site doesn't use cookies, ads or tracking. It's hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors' IP addresses for security</a>.</p>
+<button id="clear">Clear my scores</button><p id="cleared" aria-live="polite" hidden></p>
+<p><b>Credits:</b> word list from <a href="words-licence.txt">SCOWL by Kevin Atkinson</a>. Fonts are <a href="fonts/rubik-licence.txt">Rubik</a> and <a href="fonts/fredoka-licence.txt">Fredoka</a>.</p>
+</footer>
 </div>
 <div id="stage"></div>
 <template id="t-sixteen">
@@ -372,6 +380,10 @@ function home(){const d=['sixteen','snowball'].map(g=>{const p=load(g+'.v1')?.da
   const both=d.every(p=>p?.done&&p.text);$('both').hidden=!both;if(both)$('bothtext').value=d.map(p=>p.text).join('\n\n')}
 $('mini').innerHTML=[3,4,5,6,0,8,8,0,2,0,7,1,2,2,0,0].map(n=>n?`<i class="f" style="background:${['','#ff7a66','#ff9f45','#ffd84d','#b2dd55','#4fcfa9','#55c1ee','#98a2ff','#dd8df0'][n]}">${n}</i>`:'<i></i>').join('');
 $('bothcopy').onclick=async e=>{let ok=false;try{await navigator.clipboard.writeText($('bothtext').value);ok=true}catch(x){$('bothtext').focus();$('bothtext').select();try{ok=document.execCommand('copy')}catch(y){}}e.target.textContent=ok?'Copied':'Select the text above and copy it';setTimeout(()=>{e.target.textContent='Copy both results'},2500)};
+// two taps to clear, so nobody loses their scores by accident
+let sure=0;const calm=()=>{clearTimeout(sure);sure=0;$('clear').textContent='Clear my scores'};
+$('clear').onclick=()=>{if(!sure){$('cleared').hidden=true;$('clear').textContent='Tap again to delete everything';sure=setTimeout(calm,5000);return}
+  calm();MEM={};let ok=true;try{for(const k in OTHER)localStorage.removeItem(k)}catch(e){ok=false}home();$('cleared').textContent=ok?'Your scores and games on this device have been deleted.':'Your browser blocked this. Clear this site\'s data in your browser settings instead.';$('cleared').hidden=false};
 // one view at a time: leaving a game removes it and its listeners
 const GAMES={sixteen,snowball};let ctl=null;
 function route(){const v=location.hash.slice(1);ctl?.abort();ctl=null;$('stage').replaceChildren();const g=Object.hasOwn(GAMES,v)?v:'';$('home').hidden=!!g;
