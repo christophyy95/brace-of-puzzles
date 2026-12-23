@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>Two a day</title>
-<meta name="description" content="Two quick daily puzzles, the same for everyone: Sixteen (numbers) and Snowball (words).">
-<meta property="og:title" content="Two a day">
-<meta property="og:description" content="Two quick daily puzzles, the same for everyone: Sixteen (numbers) and Snowball (words).">
+<title>Brace of Puzzles</title>
+<meta name="description" content="Two quick daily puzzles, the same for everyone: Rowlumn (numbers) and Snowbellish (words).">
+<meta property="og:title" content="Brace of Puzzles">
+<meta property="og:description" content="Two quick daily puzzles, the same for everyone: Rowlumn (numbers) and Snowbellish (words).">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://christophyy95.github.io/two-a-day/icon-512.png">
 <meta name="theme-color" content="#1c1230">
@@ -35,8 +35,8 @@ body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-
 #home .two b{margin-top:auto;border-radius:16px;padding:11px 20px;font-weight:700;font-size:18px;position:relative}
 #home .a{background:#ffcf33;color:#1c1230;font-family:Rubik,system-ui,sans-serif}#home .a h2{font-weight:900}#home .a b{background:#1c1230;color:#fff}
 #home .b{background:#14276b;color:#fff;font-family:Fredoka,system-ui,sans-serif}#home .b h2{font-weight:700}#home .b b{background:#ff4d5e;color:#1b0508}
-#home .mini{position:absolute;right:-26px;top:26px;width:212px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#2c1c50;border-radius:22px;padding:10px;transform:rotate(-8deg)}
-#home .mini i{aspect-ratio:1;border-radius:18%;background:#432f73;display:grid;place-items:center;font:900 25px/1 Rubik,system-ui,sans-serif;color:#1c1230}
+#home .mini{position:absolute;right:-34px;top:66px;width:clamp(140px,46vw,200px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#2c1c50;border-radius:22px;padding:10px;transform:rotate(-8deg)}
+#home .mini i{aspect-ratio:1;border-radius:18%;background:#432f73;display:grid;place-items:center;font:900 clamp(16px,5.6vw,24px)/1 Rubik,system-ui,sans-serif;color:#1c1230}
 #home .mini i.f{box-shadow:inset 0 -.12em 0 #0003}
 #home .b svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}#home .b>*:not(svg){position:relative}
 #home .both{background:#1c1230;color:#fff;padding:20px;display:grid;gap:12px;justify-items:start}#home .both[hidden]{display:none}#home .both h2{font-size:24px;line-height:1.1}
@@ -47,10 +47,10 @@ body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-
 #home :is(footer,.both) :focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
 </style>
 <div id="home">
-<div class="top"><h1>Two a day</h1><p>Two quick puzzles, the same for everyone. New ones arrive at midnight.</p></div>
+<div class="top"><h1>Brace of Puzzles</h1><p>A brace means a pair: two quick puzzles a day, the same for everyone, new at midnight.</p></div>
 <div class="two">
-<a class="a" href="#sixteen"><h2>Sixteen</h2><p>Place 16 number tiles without knowing what's next.</p><div class="mini" id="mini" aria-hidden="true"></div><b id="st-sixteen">Play today's</b></a>
-<a class="b" href="#snowball"><svg viewBox="0 0 400 270" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14276b"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient><radialGradient id="hsb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9cdf6"/></radialGradient></defs><rect width="400" height="270" fill="url(#hsky)"/><g fill="#fff"><circle cx="230" cy="30" r="2"/><circle cx="372" cy="46" r="2"/><circle cx="196" cy="70" r="1.4"/><circle cx="262" cy="16" r="1.4"/><circle cx="386" cy="110" r="1.6"/></g><path d="M0 200Q90 150 190 190T400 170V270H0Z" fill="#3d56bd"/><path d="M400 196Q300 200 220 232T0 262V270H400Z" fill="#f3f8ff"/><g transform="translate(312 148) scale(1.15)"><circle r="50" fill="url(#hsb)"/><path d="M-43-26Q-36-62 0-64Q36-62 43-26Z" fill="#ff4d5e"/><rect x="-48" y="-32" width="96" height="15" rx="7" fill="#fff"/><circle cy="-68" r="11" fill="#fff"/><circle cx="-15" r="5" fill="#0d1a4d"/><circle cx="17" r="5" fill="#0d1a4d"/><path d="M-13 15Q1 28 15 15" fill="none" stroke="#0d1a4d" stroke-width="4" stroke-linecap="round"/><circle cx="-27" cy="11" r="6" fill="#ffb3c0"/><circle cx="29" cy="11" r="6" fill="#ffb3c0"/></g></svg><h2>Snowball</h2><p>Add a letter, shuffle, and grow a longer word.</p><b id="st-snowball">Play today's</b></a>
+<a class="a" href="#rowlumn"><h2>Rowlumn</h2><p>Place 16 number tiles without knowing what's next.</p><div class="mini" id="mini" aria-hidden="true"></div><b id="st-sixteen">Play today's</b></a>
+<a class="b" href="#snowbellish"><svg viewBox="0 0 400 270" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14276b"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient><radialGradient id="hsb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9cdf6"/></radialGradient></defs><rect width="400" height="270" fill="url(#hsky)"/><g fill="#fff"><circle cx="230" cy="30" r="2"/><circle cx="372" cy="46" r="2"/><circle cx="196" cy="70" r="1.4"/><circle cx="262" cy="16" r="1.4"/><circle cx="386" cy="110" r="1.6"/></g><path d="M0 200Q90 150 190 190T400 170V270H0Z" fill="#3d56bd"/><path d="M400 196Q300 200 220 232T0 262V270H400Z" fill="#f3f8ff"/><g transform="translate(312 148) scale(1.15)"><circle r="50" fill="url(#hsb)"/><path d="M-43-26Q-36-62 0-64Q36-62 43-26Z" fill="#ff4d5e"/><rect x="-48" y="-32" width="96" height="15" rx="7" fill="#fff"/><circle cy="-68" r="11" fill="#fff"/><circle cx="-15" r="5" fill="#0d1a4d"/><circle cx="17" r="5" fill="#0d1a4d"/><path d="M-13 15Q1 28 15 15" fill="none" stroke="#0d1a4d" stroke-width="4" stroke-linecap="round"/><circle cx="-27" cy="11" r="6" fill="#ffb3c0"/><circle cx="29" cy="11" r="6" fill="#ffb3c0"/></g></svg><h2>Snowbellish</h2><p>Add a letter, shuffle, and grow a longer word.</p><b id="st-snowball">Play today's</b></a>
 </div>
 <section class="both" id="both" hidden><h2>Both done. Send your friend the damage.</h2><textarea id="bothtext" readonly rows="7" aria-label="Both results to share"></textarea><button id="bothcopy">Copy both results</button></section>
 <footer>
@@ -95,7 +95,7 @@ header{display:flex;align-items:center;gap:12px}header p{flex:1;font-weight:500}
 @keyframes pop{from{transform:scale(.7)}}
 #place{display:block;width:100%;max-width:440px;margin:12px auto 0}
 </style>
-<header><a id="back" href="#home" aria-label="Back to both games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Sixteen</h1><p id="day"></p><button id="helpbtn" aria-label="How to play">?</button></header>
+<header><a id="back" href="#home" aria-label="Back to both games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Rowlumn</h1><p id="day"></p><button id="helpbtn" aria-label="How to play">?</button></header>
 <div class="play"><section aria-label="Game">
 <div class="tray"><div id="cur" class="t"></div><p id="msg" aria-live="polite"></p><div><div id="score">0</div><small>points</small></div></div>
 <div id="board"></div>
@@ -146,7 +146,7 @@ header{display:flex;align-items:center;gap:12px}header p{flex:1;font-weight:500}
 #chain{background:var(--snow);color:var(--navy);margin:0 -12px;padding:2px 12px 12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600;font-size:18px;min-height:42px}
 #chain b{color:#c3172b;font-weight:700}
 </style>
-<header><a id="back" href="#home" aria-label="Back to both games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Snowball</h1><p id="day"></p><button id="helpbtn" aria-label="How to play">?</button></header>
+<header><a id="back" href="#home" aria-label="Back to both games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Snowbellish</h1><p id="day"></p><button id="helpbtn" aria-label="How to play">?</button></header>
 <div class="hill"><svg viewBox="0 0 400 190" role="img" aria-label="A snowball that grows as it rolls down the hill">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14276b"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient><radialGradient id="sb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9cdf6"/></radialGradient></defs>
 <rect width="400" height="190" fill="url(#sky)"/><circle cx="62" cy="30" r="15" fill="#fff3c9"/><circle cx="69" cy="26" r="13" fill="#192d75"/><g fill="#fff" id="stars"></g>
@@ -200,7 +200,7 @@ async function copyText(t,btn){let ok=false;try{await navigator.clipboard.writeT
   btn.textContent=ok?'Copied':'Select the text above and copy it';setTimeout(()=>{btn.textContent='Copy result'},2500)}
 let MEM={},WORDS=null;
 const load=k=>{if(MEM[k])return MEM[k];try{const s=JSON.parse(localStorage.getItem(k));return s&&s.days?s:null}catch(e){return null}};
-const OTHER={'sixteen.v1':{id:'snowball',name:'Snowball',key:'snowball.v1'},'snowball.v1':{id:'sixteen',name:'Sixteen',key:'sixteen.v1'}};
+const OTHER={'sixteen.v1':{id:'snowbellish',name:'Snowbellish',key:'snowball.v1'},'snowball.v1':{id:'rowlumn',name:'Rowlumn',key:'sixteen.v1'}};
 
 function sixteen(sig){
 const KEY='sixteen.v1';
@@ -272,7 +272,7 @@ function lock(){if(pick==null||G.done)return;G.grid[pick]=deal(G.seed)[G.at];G.a
 const verdict=r=>r>=.95?'Practically perfect.':r>=.8?'Brilliant board.':r>=.65?'Strong board.':r>=.45?'Solid work.':'The tiles were not kind.';
 function finish(now){say('Working out the best board…');setTimeout(()=>{const g=G,b=solve(deal(g.seed),g.seed);if(g!==G||sig.aborted)return;g.best=Math.max(b.score,g.score);if(now)save();say('All 16 placed.');
   const sq=l=>{const h=lineOf(g.grid,l);return h===6?'🟪':h>=4?'🟩':h?'🟨':'⬜'},row=a=>a.map(sq).join('');
-  const text=`Sixteen ${S.mode==='daily'?'#'+g.n:'practice'}: ${g.score} / ${g.best}\nRows ${row([0,1,2,3])}\nCols ${row([4,5,6,7])}`;
+  const text=`Rowlumn ${S.mode==='daily'?'#'+g.n:'practice'}: ${g.score} / ${g.best}\nRows ${row([0,1,2,3])}\nCols ${row([4,5,6,7])}`;
   const lay=g.score>=b.score?'':`<details><summary>Show the best board we found (${b.score})</summary><div class="best">${b.lay.map(tile).join('')}</div></details>`;
   resultPanel(g,text,lay);if(now){$('result').scrollIntoView({block:'nearest',behavior:'smooth'})}},40)}
 $('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(1);if(i===pick)lock();else{pick=i;draw();$('c'+i)?.focus({preventScroll:true})}};
@@ -360,7 +360,7 @@ function submit(){const w=last();if(typed.length!==w.length+1)return;const k=kOf
 const verdict=r=>r>1?'You beat our best everyday run!':r>=.85?'An absolute avalanche.':r>=.6?'That one had real weight.':r>=.35?'A good solid snowball.':'More of a snowflake today.';
 function finish(now){const g=G,b=bestRun(g.words[0]);g.best=b.score;if(now)save();say(g.why||'Run finished.');
   const dots=g.words.slice(1).map((w,i)=>({1:'⚪',2:'🔵',3:'🟣',5:'🔴'})[V[added(g.words[i],w)]]).join('');
-  const text=`Snowball ${S.mode==='daily'?'#'+g.n:'practice'}: ${g.score} / ${g.best}\n3 → ${last().length} letters${g.hints?`, ${g.hints} ${g.hints===1?'hint':'hints'}`:''}${dots?'\n'+dots:''}`;
+  const text=`Snowbellish ${S.mode==='daily'?'#'+g.n:'practice'}: ${g.score} / ${g.best}\n3 → ${last().length} letters${g.hints?`, ${g.hints} ${g.hints===1?'hint':'hints'}`:''}${dots?'\n'+dots:''}`;
   resultPanel(g,text,`<details><summary>Show our best everyday run (${b.score})</summary><p>${b.words.map(w=>w.toUpperCase()).join(' → ')}</p></details>`);
   if(now)setTimeout(()=>$('result')?.scrollIntoView({block:'nearest',behavior:'smooth'}),700)}
 $('keys').innerHTML=['qwertyuiop','asdfghjkl','zxcvbnm'].map((r,i)=>`<div>${i===2?'<button class="wide" id="del">Delete</button>':''}${[...r].map(c=>`<button id="k-${c}" aria-label="${c}, worth ${V[c]}">${c}<small>${V[c]}</small></button>`).join('')}${i===2?'<button class="wide" id="enter">Enter</button>':''}</div>`).join('');
@@ -377,7 +377,7 @@ start();
 }
 
 function home(){const d=['sixteen','snowball'].map(g=>{const p=load(g+'.v1')?.days?.[today()];$('st-'+g).textContent=p?.done?`${p.score} / ${p.best}`:p?'Carry on':'Play today\'s';return p});
-  const both=d.every(p=>p?.done&&p.text);$('both').hidden=!both;if(both)$('bothtext').value=d.map(p=>p.text).join('\n\n')}
+  const both=d.every(p=>p?.done&&p.text);$('both').hidden=!both;if(both)$('bothtext').value=d.map(p=>p.text.replace(/^Sixteen/,'Rowlumn').replace(/^Snowball/,'Snowbellish')).join('\n\n')}
 $('mini').innerHTML=[3,4,5,6,0,8,8,0,2,0,7,1,2,2,0,0].map(n=>n?`<i class="f" style="background:${['','#ff7a66','#ff9f45','#ffd84d','#b2dd55','#4fcfa9','#55c1ee','#98a2ff','#dd8df0'][n]}">${n}</i>`:'<i></i>').join('');
 $('bothcopy').onclick=async e=>{let ok=false;try{await navigator.clipboard.writeText($('bothtext').value);ok=true}catch(x){$('bothtext').focus();$('bothtext').select();try{ok=document.execCommand('copy')}catch(y){}}e.target.textContent=ok?'Copied':'Select the text above and copy it';setTimeout(()=>{e.target.textContent='Copy both results'},2500)};
 // two taps to clear, so nobody loses their scores by accident
@@ -385,8 +385,10 @@ let sure=0;const calm=()=>{clearTimeout(sure);sure=0;$('clear').textContent='Cle
 $('clear').onclick=()=>{if(!sure){$('cleared').hidden=true;$('clear').textContent='Tap again to delete everything';sure=setTimeout(calm,5000);return}
   calm();MEM={};let ok=true;try{for(const k in OTHER)localStorage.removeItem(k)}catch(e){ok=false}home();$('cleared').textContent=ok?'Your scores and games on this device have been deleted.':'Your browser blocked this. Clear this site\'s data in your browser settings instead.';$('cleared').hidden=false};
 // one view at a time: leaving a game removes it and its listeners
-const GAMES={sixteen,snowball};let ctl=null;
-function route(){const v=location.hash.slice(1);ctl?.abort();ctl=null;$('stage').replaceChildren();const g=Object.hasOwn(GAMES,v)?v:'';$('home').hidden=!!g;
+// Rowlumn was first called Sixteen and Snowbellish was Snowball. The old names stay inside the code,
+// in saved scores and in the daily seeds, so nobody's puzzles or scores changed; old links still work.
+const GAMES={sixteen,snowball},ROUTES={rowlumn:'sixteen',snowbellish:'snowball',sixteen:'sixteen',snowball:'snowball'};let ctl=null;
+function route(){const v=location.hash.slice(1);ctl?.abort();ctl=null;$('stage').replaceChildren();const g=Object.hasOwn(ROUTES,v)?ROUTES[v]:'';$('home').hidden=!!g;
   if(g){ctl=new AbortController;$('stage').append($('t-'+g).content.cloneNode(true));GAMES[g](ctl.signal)}else home();scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()});

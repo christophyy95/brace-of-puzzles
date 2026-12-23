@@ -1,6 +1,6 @@
 {
-  "name": "Two a day",
-  "short_name": "Two a day",
+  "name": "Brace of Puzzles",
+  "short_name": "Brace",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
