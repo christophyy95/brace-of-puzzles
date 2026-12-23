@@ -389,8 +389,10 @@ $('clear').onclick=()=>{if(!sure){$('cleared').hidden=true;$('clear').textConten
 // Rowlumn was first called Sixteen and Snowbellish was Snowball. The old names stay inside the code,
 // in saved scores and in the daily seeds, so nobody's puzzles or scores changed; old links still work.
 const GAMES={sixteen,snowball},ROUTES={rowlumn:'sixteen',snowbellish:'snowball',sixteen:'sixteen',snowball:'snowball'};let ctl=null;
+// opened from daily.html: the back arrow returns there
+const daily=()=>{try{return sessionStorage.getItem('daily')==='1'}catch(e){return false}};
 function route(){const v=location.hash.slice(1);ctl?.abort();ctl=null;$('stage').replaceChildren();const g=Object.hasOwn(ROUTES,v)?ROUTES[v]:'';$('home').hidden=!!g;
-  if(g){ctl=new AbortController;$('stage').append($('t-'+g).content.cloneNode(true));GAMES[g](ctl.signal)}else home();scrollTo(0,0)}
+  if(g){ctl=new AbortController;$('stage').append($('t-'+g).content.cloneNode(true));if(daily()){$('back').href='daily.html';$('back').setAttribute('aria-label','Back to my daily puzzles')}GAMES[g](ctl.signal)}else{try{sessionStorage.removeItem('daily')}catch(e){}home()}scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()});
 route();

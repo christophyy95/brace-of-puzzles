@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>My daily puzzles</title>
+<meta name="description" content="A daily line-up of nine puzzle games in one place: open each one, tick it off and keep your results together.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c1230">
+<link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(fonts/rubik-latin-900-normal.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+h1,h2,p,ul{margin:0;padding:0}a{color:inherit}button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+header{padding-block:20px 18px}h1{font-size:36px;line-height:1.05;font-weight:900}header p{color:#d9cff2;margin-top:6px}
+#pips{display:flex;gap:6px;margin-top:14px}#pips i{flex:1;height:14px;border-radius:5px;background:#43326b}
+#list{list-style:none}#list li{background:var(--c);color:#1c1230}#list :focus-visible{outline-color:#1c1230}
+.row{display:flex;align-items:center;gap:14px;padding-block:14px}
+.row>div{flex:1}.row h2{font-size:24px;line-height:1.1;font-weight:900}.row p{font-size:15px;line-height:1.3;margin-top:3px}
+.tick{flex:none;width:44px;height:44px;border-radius:14px;border:3px solid #1c1230;background:none;display:grid;place-items:center;padding:0}.tick svg{display:none}
+.tick[aria-pressed=true]{background:#1c1230;color:var(--c)}.tick[aria-pressed=true] svg{display:block}
+.play{flex:none;min-height:44px;display:grid;place-items:center;padding:8px 18px;border-radius:14px;background:#1c1230;color:#fff;font-weight:700;text-decoration:none}
+.res{padding-bottom:16px;display:grid;gap:8px;justify-items:start}
+.res pre{margin:0;font:500 15px/1.4 Rubik,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.res textarea{width:100%;border:3px solid #1c1230;border-radius:14px;background:#fff;padding:10px 12px;font-size:16px;line-height:1.4;resize:vertical}
+.res label{font-weight:500}.res .b{display:flex;flex-wrap:wrap;gap:8px}.res button{min-height:44px;border-radius:14px;padding:8px 16px;border:3px solid #1c1230;background:none;font-weight:700}.res .go{background:#1c1230;color:#fff}
+#share{padding-block:24px;display:grid;gap:12px;justify-items:start}#share h2{font-size:26px;line-height:1.1}
+#share textarea{width:100%;border:0;border-radius:14px;background:#33215e;padding:14px;font-size:16px;line-height:1.45;resize:vertical}
+#share button{min-height:48px;border-radius:14px;padding:10px 22px;background:#ffcf33;color:#1c1230;font-weight:700}
+footer{color:#d9cff2;font-size:15px;padding-bottom:28px;display:grid;gap:10px}footer b{color:#fff}
+#next{position:fixed;inset:auto 0 0;background:#1c1230;border-top:1px solid #43326b;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+#next a{display:block;text-align:center;min-height:52px;padding:13px 16px;border-radius:16px;background:#ffcf33;color:#1c1230;font-weight:700;font-size:18px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="w"><h1>My daily puzzles</h1><p id="count"></p><div id="pips" aria-hidden="true"></div></header>
+<main><ul id="list"></ul>
+<section id="share" class="w"><h2>Today's results</h2><textarea id="all" readonly aria-label="All of today's results to share"></textarea><button id="copy">Copy all results</button></section></main>
+<footer class="w">
+<p>Rowlumn and Snowbellish are played on this site and tick themselves off. The rest open on their makers' own sites, so your streaks and stats there stay as they are.</p>
+<p><b>Not connected with these games:</b> this page only links to them. Wordle and Connections are from The New York Times, Betweenle from Nebula Bytes, One Up from Rodolfo Kurchan, Word Salad from Bleppo, and Minute Cryptic and Krillion from their own makers.</p>
+<p><b>Privacy:</b> your ticks and results are saved only on this device. This page doesn't use cookies, ads or tracking, but the sites it links to have their own rules. GitHub hosts this page and logs visitors' IP addresses for security.</p>
+</footer>
+<nav id="next" aria-label="Next puzzle"><div class="w"><a id="nextlink"></a></div></nav>
+<script>
+{
+// To add, remove or reorder games, edit this list. "own" games read their score from this site's saved games.
+const GAMES=[
+{id:'rowlumn',name:'Rowlumn',what:'Place 16 number tiles',url:'./#rowlumn',own:'sixteen.v1',c:'#ffcf33'},
+{id:'snowbellish',name:'Snowbellish',what:'Grow a word, letter by letter',url:'./#snowbellish',own:'snowball.v1',c:'#8fd3ff'},
+{id:'wordle',name:'Wordle',what:'Guess the five-letter word',url:'https://www.nytimes.com/games/wordle/index.html',c:'#ff9f45'},
+{id:'betweenle',name:'Betweenle',what:'Find the word between two others',url:'https://betweenle.com/',c:'#dd8df0'},
+{id:'connections',name:'Connections',what:'Sort 16 words into four groups',url:'https://www.nytimes.com/games/connections',c:'#ff8a78'},
+{id:'minute-cryptic',name:'Minute Cryptic',what:'Crack one cryptic clue',url:'https://www.minutecryptic.com/',c:'#b2dd55'},
+{id:'one-up',name:'One Up',what:'Fill the grid from 1 upwards',url:'https://oneuppuzzle.com/',c:'#a9b1ff'},
+{id:'word-salad',name:'Word Salad',what:'Find the themed words',url:'https://wordsalad.online/',c:'#4fcfa9'},
+{id:'krillion',name:'Krillion',what:'Give the rarest right answer',url:'https://krillion.io/',c:'#ffb3c6'}];
+const KEY='daily.v1',DAY1=Date.UTC(2026,11,23),$=i=>document.getElementById(i);
+const now=()=>{const d=new Date;return Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY1)/864e5)+1)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let S=read(KEY),day=now(),open=null;if(!S||!S.days)S={days:{}};
+const today=()=>S.days[day]||(S.days[day]={});
+const save=()=>{for(const k in S.days)if(k<day-60)delete S.days[k];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fix=t=>t.replace(/^Sixteen/,'Rowlumn').replace(/^Snowball/,'Snowbellish');
+// what we know about a game today: {done, text, started}
+const state=g=>{if(!g.own)return today()[g.id]||{};const p=read(g.own)?.days?.[day];return p?{done:!!p.done,text:p.done?fix(p.text||`${g.name}: ${p.score} / ${p.best}`):'',started:true}:{}};
+const TICK='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>';
+const link=g=>g.own?`href="${g.url}"`:`href="${g.url}" target="_blank" rel="noopener"`;
+function draw(){
+  const st=GAMES.map(state),n=st.filter(s=>s.done).length,left=GAMES.length-n;
+  $('count').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(left?`: ${n} of ${GAMES.length} done`:': all done!');
+  $('pips').innerHTML=GAMES.map((g,i)=>`<i${st[i].done?` style="background:${g.c}"`:''}></i>`).join('');
+  $('list').innerHTML=GAMES.map((g,i)=>{const s=st[i],edit=open===g.id;
+    const tick=g.own?`<span class="tick" role="img" aria-label="${s.done?'Done':'Not done yet'}" ${s.done?'style="background:#1c1230;color:var(--c)"':''}>${s.done?TICK.replace('<svg','<svg style="display:block"'):''}</span>`:`<button class="tick" data-tick="${g.id}" aria-pressed="${!!s.done}" aria-label="${g.name} done">${TICK}</button>`;
+    let r='';if(edit)r=`<div class="res"><label for="t-${g.id}">Paste your ${g.name} result (optional)</label><textarea id="t-${g.id}" data-text="${g.id}" rows="4" maxlength="1500">${esc(s.text||'')}</textarea><div class="b"><button class="go" data-done="${g.id}">Mark as done</button><button data-paste="${g.id}">Paste</button><button data-close="${g.id}">Not yet</button></div></div>`;
+    else if(s.done)r=`<div class="res">${s.text?`<pre>${esc(s.text)}</pre>`:''}${g.own?'':`<button data-edit="${g.id}">${s.text?'Edit result':'Add result'}</button>`}</div>`;
+    return `<li id="g-${g.id}" style="--c:${g.c}"><div class="w"><div class="row">${tick}<div><h2>${g.name}</h2><p>${g.what}</p></div><a class="play" data-play="${g.id}" ${link(g)} aria-label="${s.done?'Open':'Play'} ${g.name}">${s.done?'Open':s.started?'Carry on':'Play'}</a></div>${r}</div></li>`}).join('');
+  share(st,n);
+  const k=GAMES.findIndex((g,i)=>!st[i].done&&g.id!==open);$('next').hidden=k<0;document.body.style.paddingBottom=k<0?'0':'';
+  if(k>=0){const g=GAMES[k],a=$('nextlink');a.href=g.url;a.dataset.play=g.id;if(g.own){a.removeAttribute('target');a.removeAttribute('rel')}else{a.target='_blank';a.rel='noopener'}a.textContent=(n||open?'Next up: ':'Start with ')+g.name}
+}
+function share(st=GAMES.map(state),n=st.filter(s=>s.done).length){$('share').hidden=!n;$('share').style.display=n?'':'none';if(!n)return;
+  const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  $('all').value=[`Daily puzzles, ${d}: ${n}/${GAMES.length}`,...GAMES.map((g,i)=>st[i].done?(st[i].text||`${g.name}: done ✓`).trim():'').filter(Boolean)].join('\n\n');$('all').rows=Math.min(14,$('all').value.split('\n').length+1)}
+const set=(id,v)=>{today()[id]={...today()[id],...v};save()};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-play],[data-tick],[data-done],[data-paste],[data-close],[data-edit]');if(!b)return;const d=b.dataset;
+  if(d.play){const g=GAMES.find(x=>x.id===d.play);if(g.own){try{sessionStorage.setItem('daily','1')}catch(x){}}else if(!state(g).done){setTimeout(()=>{open=g.id;draw()},300)}return}
+  if(d.tick){const was=!!state({id:d.tick}).done;set(d.tick,{done:!was});if(open===d.tick)open=null;draw();document.querySelector(`[data-tick="${d.tick}"]`).focus()}
+  if(d.edit){open=d.edit;draw();$('t-'+d.edit).focus()}
+  if(d.close){open=null;draw()}
+  if(d.done){set(d.done,{done:true});open=null;draw();document.querySelector(`[data-tick="${d.done}"]`).focus()}
+  if(d.paste){const t=$('t-'+d.paste);try{const x=await navigator.clipboard.readText();if(x){t.value=x.slice(0,1500);set(d.paste,{text:t.value})}t.focus()}catch(x){t.focus();b.textContent='Hold the box to paste'}}});
+document.addEventListener('input',e=>{const id=e.target.dataset.text;if(id){set(id,{text:e.target.value});share()}});
+$('copy').onclick=async e=>{let ok=false;try{await navigator.clipboard.writeText($('all').value);ok=true}catch(x){$('all').focus();$('all').select();try{ok=document.execCommand('copy')}catch(y){}}e.target.textContent=ok?'Copied':'Select the text above and copy it';setTimeout(()=>{e.target.textContent='Copy all results'},2500)};
+// coming back from a game, or the next morning: refresh, without disturbing a result being typed
+const back=()=>{const n=now(),busy=document.activeElement?.dataset?.text;if(n!==day){day=n;open=null}else if(busy)return;S=read(KEY)||S;draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)back()});addEventListener('pageshow',back);
+draw();
+}
+</script></body></html>
