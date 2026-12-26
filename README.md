@@ -3,7 +3,7 @@
 Two small daily puzzles, the same for everyone. New ones arrive at midnight.
 
 - **Rowlumn**: place 16 number tiles on a 4 x 4 board, one at a time, and score pairs, sets and runs in every row and column.
-- **Snowbellish**: start with a three-letter word, then add one letter and rearrange to make a longer one. British spellings, up to 10 letters.
+- **Snowbellish**: start with a three-letter word, then add one letter and rearrange to make a longer one. British spellings, up to 10 letters. Hints cost 5 points each: the first gives a letter to add, then each one after fills in the next letter of the word.
 
 Play at https://christophyy95.github.io/brace-of-puzzles/
 
