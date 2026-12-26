@@ -1,7 +1,7 @@
 {
-  // The leaderboard service. Cloudflare builds this folder and creates the database (DB) on the first deploy.
+  // The leaderboard service. Cloudflare builds this repo and creates the database (DB) on the first deploy.
   "name": "brace-of-puzzles",
-  "main": "index.js",
+  "main": "server/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "triggers": { "crons": ["0 4 * * *"] },
