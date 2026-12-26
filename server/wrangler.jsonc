@@ -1,0 +1,11 @@
+{
+  // The leaderboard service. Cloudflare builds this folder and creates the database (DB) on the first deploy.
+  "name": "brace-of-puzzles",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["0 4 * * *"] },
+  "vars": { "SITE": "https://christophyy95.github.io" },
+  "d1_databases": [{ "binding": "DB" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2312", "simple": { "limit": 100, "period": 60 } }]
+}

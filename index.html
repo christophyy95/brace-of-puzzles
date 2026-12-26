@@ -39,10 +39,11 @@ body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-
 #home .mini i{aspect-ratio:1;border-radius:18%;background:#432f73;display:grid;place-items:center;font:900 clamp(16px,5.6vw,24px)/1 Rubik,system-ui,sans-serif;color:#1c1230}
 #home .mini i.f{box-shadow:inset 0 -.12em 0 #0003}
 #home .b svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}#home .b>*:not(svg){position:relative}
+#home .lbs{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#4fcfa9;color:#1c1230;padding:16px 20px;text-decoration:none;min-height:72px}#home .lbs[hidden]{display:none}#home .lbs b{display:block;font-size:24px;line-height:1.1;font-weight:900}#home .lbs svg{flex:none}#home .lbs:focus-visible{outline:4px solid #1c1230;outline-offset:-8px}
 #home .both{background:#1c1230;color:#fff;padding:20px;display:grid;gap:12px;justify-items:start}#home .both[hidden]{display:none}#home .both h2{font-size:24px;line-height:1.1}
 #home textarea{width:100%;max-width:520px;resize:none;border:0;border-radius:14px;padding:14px;background:#33215e;color:#fff;font:inherit;line-height:1.5}
 #home .both button{min-height:48px;border:0;border-radius:14px;padding:10px 22px;background:#ffcf33;color:#1c1230;font:700 17px Rubik,system-ui,sans-serif;cursor:pointer}
-#home footer{background:#1c1230;color:#d9cff2;padding:20px 20px 28px;display:grid;gap:12px;justify-items:start;font-size:15px;border-top:1px solid #43326b}#home footer p{max-width:68ch}#home footer a{color:#fff}#home footer b{color:#fff}
+#home footer{background:#1c1230;color:#d9cff2;padding:20px 20px 28px;display:grid;gap:12px;justify-items:start;font-size:15px;border-top:1px solid #43326b}#home footer p{max-width:68ch}#privlb{display:grid;gap:12px}#privlb[hidden]{display:none}#home footer a{color:#fff}#home footer b{color:#fff}
 #home footer button{min-height:44px;border:2px solid #8f7fc0;border-radius:14px;background:none;color:#fff;padding:6px 16px;font:500 15px Rubik,system-ui,sans-serif;cursor:pointer}#home footer button:disabled{opacity:.6;cursor:default}
 #home :is(footer,.both) :focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
 </style>
@@ -52,9 +53,12 @@ body{margin:0;background:#1c1230;color:#fff;font:17px/1.45 Rubik,system-ui,sans-
 <a class="a" href="#rowlumn"><h2>Rowlumn</h2><p>Place 16 number tiles without knowing what's next.</p><div class="mini" id="mini" aria-hidden="true"></div><b id="st-sixteen">Play today's</b></a>
 <a class="b" href="#snowbellish"><svg viewBox="0 0 400 270" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14276b"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient><radialGradient id="hsb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9cdf6"/></radialGradient></defs><rect width="400" height="270" fill="url(#hsky)"/><g fill="#fff"><circle cx="230" cy="30" r="2"/><circle cx="372" cy="46" r="2"/><circle cx="196" cy="70" r="1.4"/><circle cx="262" cy="16" r="1.4"/><circle cx="386" cy="110" r="1.6"/></g><path d="M0 200Q90 150 190 190T400 170V270H0Z" fill="#3d56bd"/><path d="M400 196Q300 200 220 232T0 262V270H400Z" fill="#f3f8ff"/><g transform="translate(312 148) scale(1.15)"><circle r="50" fill="url(#hsb)"/><path d="M-43-26Q-36-62 0-64Q36-62 43-26Z" fill="#ff4d5e"/><rect x="-48" y="-32" width="96" height="15" rx="7" fill="#fff"/><circle cy="-68" r="11" fill="#fff"/><circle cx="-15" r="5" fill="#0d1a4d"/><circle cx="17" r="5" fill="#0d1a4d"/><path d="M-13 15Q1 28 15 15" fill="none" stroke="#0d1a4d" stroke-width="4" stroke-linecap="round"/><circle cx="-27" cy="11" r="6" fill="#ffb3c0"/><circle cx="29" cy="11" r="6" fill="#ffb3c0"/></g></svg><h2>Snowbellish</h2><p>Add a letter, shuffle, and grow a longer word.</p><b id="st-snowball">Play today's</b></a>
 </div>
+<a class="lbs" id="lbs" href="#leaderboards" hidden><span><b>Leaderboards</b> <span id="lbsub">See today's top scores</span></span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 <section class="both" id="both" hidden><h2>Both done. Send your friend the damage.</h2><textarea id="bothtext" readonly rows="7" aria-label="Both results to share"></textarea><button id="bothcopy">Copy both results</button></section>
 <footer>
-<p><b>Privacy:</b> your scores are saved only on this device. This site doesn't use cookies, ads or tracking. It's hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors' IP addresses for security</a>.</p>
+<p id="priv"><b>Privacy:</b> your scores are saved only on this device. This site doesn't use cookies, ads or tracking. It's hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors' IP addresses for security</a>.</p>
+<div id="privlb" hidden><p><b>Privacy:</b> your games are saved on this device, and the site doesn't use cookies, ads or tracking. Leaderboards are optional. If you join, we store your made-up player name, your scores, your friend groups and the last day you played, so that other players can see how you did. We don't ask for your real name, email or age.</p>
+<p>Each day's scores are deleted after 30 days, leaving only your average. Players who haven't played for a year are deleted. To delete everything now, open Leaderboards, then "Your player". GitHub hosts the site and Cloudflare runs the leaderboards; both handle visitors' IP addresses to keep their services running and secure. Questions? <a href="https://github.com/christophyy95/brace-of-puzzles/issues">Ask on GitHub</a>, but don't post anything private there.</p></div>
 <button id="clear">Clear my scores</button><p id="cleared" aria-live="polite" hidden></p>
 <p><b>Credits:</b> word list from <a href="words-licence.txt">SCOWL by Kevin Atkinson</a>. Fonts are <a href="fonts/rubik-licence.txt">Rubik</a> and <a href="fonts/fredoka-licence.txt">Fredoka</a>.</p>
 </footer>
@@ -186,6 +190,43 @@ dialog{border:0;border-radius:24px;background:var(--navy);color:#fff;padding:24p
 <dialog id="help" aria-labelledby="hh"><h2 id="hh" style="font-size:32px">How to play</h2><ol><li>Add one letter to the word and rearrange all the letters to make a new word: RAT, CART, TRACE, CARTED.</li><li>Longer words and awkward letters score more, but they're harder to grow next time.</li><li>Keep going until you're stuck, hit 10 letters or make 5 wrong guesses.</li><li>Need help? Hints cost 5 points each. The first gives you a letter to add, then each one after fills in the next letter of the word.</li><li>Everyone gets the same starting word each day, so compare scores with a friend.</li></ol><form method="dialog"><button class="go" autofocus>Play</button></form></dialog>
 </main>
 </template>
+<template id="t-boards">
+<style>
+body{background:#1c1230}
+main{max-width:640px;margin:auto;padding:12px 16px 48px;font:17px/1.45 Rubik,system-ui,sans-serif;color:#fff}
+main h1,main h2,main p,main ol{margin:0;padding:0}main h1{font-size:32px;line-height:1.05;font-weight:900;flex:1}main h2{font-size:22px;line-height:1.15;font-weight:900}
+main header{display:flex;align-items:center;gap:12px;margin-bottom:14px}#back{display:grid;place-items:center;width:44px;height:44px;margin:0 -8px 0 -10px;color:inherit}
+main button,main input{font:inherit;color:inherit}main button{min-height:44px;cursor:pointer;border:0;border-radius:14px;padding:8px 16px;font-weight:700}main :focus-visible{outline:3px solid #fff;outline-offset:2px}
+main button:disabled{opacity:.5;cursor:default}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#33215e;border-radius:18px;padding:4px;margin-bottom:10px}.seg button{background:none;padding:8px 6px}.seg [aria-pressed=true]{background:var(--c,#fff);color:#1c1230}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{background:none;border:2px solid #8f7fc0;font-weight:500;padding:6px 14px}.chips [aria-pressed=true]{background:#fff;border-color:#fff;color:#1c1230;font-weight:700}
+#rows{list-style:none;border-radius:20px;overflow:hidden;background:var(--c);color:#1c1230}
+#rows li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 16px;border-top:2px solid #1c123022;font-weight:500}#rows li:first-child{border-top:0}
+#rows b{font-size:20px;font-weight:900}#rows .p{font-size:22px;font-weight:900;text-align:right}#rows small{display:block;font-size:14px;font-weight:400}
+#rows .me{background:#1c1230;color:var(--c);box-shadow:inset 0 0 0 3px var(--c)}#rows .gap{border-top:6px solid #1c1230}
+#rows .none{display:block;padding:26px 18px;text-align:center}
+.note{color:#d9cff2;font-size:16px;margin-top:12px!important}
+.card{background:#33215e;border-radius:20px;padding:18px;display:grid;gap:12px;justify-items:start;margin-bottom:16px}.card p{color:#e6def8}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;width:100%}.names button{background:#1c1230;font-weight:500;text-align:left}.names [aria-pressed=true]{background:#ffcf33;color:#1c1230;font-weight:700}
+main .go{background:#ffcf33;color:#1c1230}main .alt{background:none;border:2px solid #8f7fc0;font-weight:500}main .bad{background:#ff8a78;color:#1c1230}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.codebox{display:flex;gap:8px;width:100%}.codebox input{flex:1;min-height:44px;border:2px solid #8f7fc0;border-radius:14px;background:#1c1230;padding:0 14px;font-size:17px}
+.big{font-size:30px;font-weight:900;letter-spacing:.08em;color:#fff!important}
+#mine{margin-top:18px}#mine summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}#mine .card{margin-top:6px}#mine code{overflow-wrap:anywhere;font-size:15px}
+#oops{background:#ff8a78;color:#1c1230;border-radius:14px;padding:10px 14px;margin-bottom:12px!important;font-weight:500}#oops[hidden]{display:none}
+</style>
+<main>
+<header><a id="back" href="#home" aria-label="Back to both games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Leaderboards</h1></header>
+<p id="oops" role="alert" hidden></p>
+<div id="panel"></div>
+<div class="seg" id="game" role="group" aria-label="Game"></div>
+<div class="seg" id="when" role="group" aria-label="When"></div>
+<div class="chips" id="who" role="group" aria-label="Whose scores"></div>
+<ol id="rows" aria-live="polite"></ol>
+<p class="note" id="under"></p>
+<div id="tools"></div>
+<div id="mine"></div>
+</main>
+</template>
 
 <script>
 {
@@ -203,6 +244,83 @@ let MEM={},WORDS=null;
 const load=k=>{if(MEM[k])return MEM[k];try{const s=JSON.parse(localStorage.getItem(k));return s&&s.days?s:null}catch(e){return null}};
 const OTHER={'sixteen.v1':{id:'snowbellish',name:'Snowbellish',key:'snowball.v1'},'snowball.v1':{id:'rowlumn',name:'Rowlumn',key:'sixteen.v1'}};
 
+/* ---- leaderboards ---- */
+// The address of the leaderboard service (see server/). While this is empty, leaderboards stay hidden.
+const API='';
+const PKEY='player.v1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let ID=(()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}})();
+const keepId=()=>{try{localStorage.setItem(PKEY,JSON.stringify(ID))}catch(e){}};
+const WHY={taken:'Someone just took that name. Pick another one.','no-group':'That group doesn\'t exist any more, or the code is wrong.','too-many':'You can be in up to 10 groups. Leave one first.',full:'That group is full.','slow-down':'That was a lot of taps. Wait a minute, then try again.',who:'This phone isn\'t signed up to the leaderboards any more.'};
+async function api(o){let r,j;const c=new AbortController,t=setTimeout(()=>c.abort(),12000);
+  try{r=await fetch(API,{method:'POST',body:JSON.stringify(ID.token&&!('token' in o)?{...o,token:ID.token}:o),signal:c.signal});j=await r.json()}catch(e){throw Error('The leaderboards can\'t be reached right now. Your game is safe, so try again later.')}finally{clearTimeout(t)}
+  if(j.error){if(j.error==='who'&&ID.token){ID={};keepId()}const e=Error(WHY[j.error]||'Something went wrong with the leaderboards. Try again later.');e.code=j.error;throw e}return j}
+const BOARDS={rowlumn:{name:'Rowlumn',key:'sixteen.v1',c:'#ffcf33',play:g=>({grid:g.grid})},snowbellish:{name:'Snowbellish',key:'snowball.v1',c:'#8fd3ff',play:g=>({words:g.words,hints:g.hints||0})}};
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+// send any finished games from today or yesterday that haven't gone yet
+async function sync(){if(!API||!ID.token)return;ID.sent||={};
+  for(const [id,b] of Object.entries(BOARDS))for(const n of[today()-1,today()]){const g=load(b.key)?.days?.[n],k=id+n;if(!g?.done||ID.sent[k])continue;
+    try{await api({do:'submit',game:id,day:n,play:b.play(g)})}catch(e){if(!['bad','closed'].includes(e.code))throw e}ID.sent[k]=1}
+  for(const k in ID.sent)if(+k.replace(/\D/g,'')<today()-7)delete ID.sent[k];keepId()}
+// the line under a finished game's score
+async function standing(key,n){const el=$('lb');if(!API||!el)return;const id=Object.keys(BOARDS).find(k=>BOARDS[k].key===key);try{sessionStorage.setItem('board',id)}catch(e){}
+  if(!ID.token){el.innerHTML='<a class="alt link" href="#leaderboards">Join the leaderboards</a>';return}
+  el.innerHTML='<a class="alt link" href="#leaderboards">See the leaderboards</a>';
+  try{await sync();const r=await api({do:'board',game:id,day:n}),m=r.mine||r.rows.find(x=>x.me);if(m&&el.isConnected)el.innerHTML=`<a class="alt link" href="#leaderboards">You're ${nth(m.rank)} of ${r.total} today. See the leaderboards</a>`}catch(e){}}
+
+function boards(sig,invite){
+let game='rowlumn',when='today',who='',names=null,chosen='',mode='',turn=0,peek=null,sure=false;try{game=sessionStorage.getItem('board')||game}catch(e){}
+const live=()=>!sig.aborted,oops=t=>{if(!live())return;$('oops').textContent=t||'';$('oops').hidden=!t};
+const run=async(b,f)=>{oops('');if(b)b.disabled=true;try{await f()}catch(e){oops(e.message);if(e.code==='who')draw()}finally{if(b?.isConnected)b.disabled=false}};
+const groups=()=>ID.groups||[],grp=()=>groups().find(g=>g.code===who);
+const seg=(el,items,on)=>{$(el).innerHTML=items.map(([v,t])=>`<button data-${el}="${v}" aria-pressed="${v===on}">${esc(t)}</button>`).join('')};
+function draw(){if(!live())return;
+  if(who&&!grp())who='';
+  const c=BOARDS[game].c;$('rows').parentElement.style.setProperty('--c',c);
+  seg('game',Object.entries(BOARDS).map(([k,b])=>[k,b.name]),game);seg('when',[['today','Today'],['yesterday','Yesterday'],['all','All time']],when);
+  $('who').innerHTML=[['','Everyone'],...groups().map(g=>[g.code,g.name])].map(([v,t])=>`<button data-who="${v}" aria-pressed="${v===who}">${esc(t)}</button>`).join('')+(ID.token?'<button data-act="group">+ Friend group</button>':'');
+  let p='';
+  if(invite&&peek)p=`<h2>You're invited to ${esc(peek.name)}</h2><p>${peek.size} ${peek.size===1?'player is':'players are'} in this friend group.${ID.token?'':' Pick a player name to join.'}</p>${ID.token?'<div class="btns"><button class="go" data-act="accept">Join the group</button><button class="alt" data-act="decline">No thanks</button></div>':''}`;
+  if(!ID.token)p+=mode==='key'?`<h2>Use your player key</h2><p>On your other phone, open Leaderboards, then "Your player", and copy the key.</p><div class="codebox"><input id="keyin" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Player key"><button class="go" data-act="usekey">Use it</button></div><button class="alt" data-act="back">Back</button>`
+    :mode==='join'||invite?`${invite&&peek?'':'<h2>Pick your player name</h2>'}<div class="names">${names?names.players.map(n=>`<button data-name="${esc(n)}" aria-pressed="${n===chosen}">${esc(n)}</button>`).join(''):'<p>Finding some names…</p>'}</div><button class="alt" data-act="more">Show different names</button>
+      <p>Everyone can see your player name and scores. We don't ask for your real name or email. You can delete everything at any time.</p>
+      <div class="btns"><button class="go" data-act="join" ${chosen?'':'disabled'}>${chosen?`Join as ${esc(chosen)}`:'Choose a name first'}</button><button class="alt" data-act="key">I already play on another phone</button></div>`
+    :'<h2>Join the leaderboards</h2><p>Pick a made-up name and your daily scores appear here by themselves. It\'s free, and there\'s no email or password.</p><button class="go" data-act="start">Pick a name</button>';
+  else if(mode==='group')p+=`<h2>Start a friend group</h2><div class="names">${names?names.groups.map(n=>`<button data-name="${esc(n)}" aria-pressed="${n===chosen}">${esc(n)}</button>`).join(''):'<p>Finding some names…</p>'}</div><div class="btns"><button class="go" data-act="newgroup" ${chosen?'':'disabled'}>${chosen?`Start ${esc(chosen)}`:'Choose a name first'}</button><button class="alt" data-act="more">Different names</button></div>
+      <h2>Or join one</h2><div class="codebox"><input id="codein" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6-letter code" aria-label="Group code"><button class="go" data-act="joincode">Join</button></div><button class="alt" data-act="back">Close</button>`;
+  $('panel').innerHTML=p?`<div class="card">${p}</div>`:'';
+  const g=grp();$('tools').innerHTML=g?`<div class="card" style="margin-top:16px"><h2>${esc(g.name)}</h2><p>Friends can join with this code, or with the invite link.</p><p class="big">${g.code}</p><div class="btns"><button class="go" data-act="invite">Copy invite link</button><button class="alt" data-act="leave">${sure==='leave'?'Tap again to leave':'Leave group'}</button></div></div>`:'';
+  $('mine').innerHTML=ID.token?`<details ${sure==='forget'||mode==='showkey'?'open':''}><summary>Your player: ${esc(ID.name)}</summary><div class="card"><p>To play as ${esc(ID.name)} on another phone, use this key there. Keep it private, as anyone who has it can use or delete your player.</p>${mode==='showkey'?`<code>${esc(ID.token)}</code>`:''}<div class="btns"><button class="alt" data-act="showkey">${mode==='showkey'?'Copy key':'Show my key'}</button><button class="${sure==='forget'?'bad':'alt'}" data-act="forget">${sure==='forget'?'Tap again to delete everything':'Leave and delete my scores'}</button></div></div></details>`:'';
+}
+async function fill(){const t=++turn,all=when==='all';$('rows').innerHTML='<li class="none">Loading scores…</li>';$('under').textContent='';
+  try{const r=await api({do:'board',game,when:all?'all':'day',day:today()-(when==='yesterday'?1:0),...(who?{group:who}:{})});if(t!==turn||!live())return;
+    const row=(x,cls='')=>`<li class="${x.me?'me':''} ${cls}"><b>${x.rank}</b><span>${esc(x.name)}${x.me?' (you)':''}${x.games?`<small>${x.games} games</small>`:''}</span><span class="p">${all?x.score.toFixed(1):x.score}</span></li>`;
+    $('rows').innerHTML=r.rows.length?r.rows.map(x=>row(x)).join('')+(r.mine?row(r.mine,'gap'):''):`<li class="none">${all?`Nobody has played ${r.min} games yet. Averages start after that.`:when==='today'?'No scores yet today. Yours could be the first.':'No scores for yesterday.'}</li>`;
+    $('under').textContent=all?`Average score per game, for players with ${r.min} or more games.`:r.waiting?.length&&when==='today'?`Still to play: ${r.waiting.join(', ')}.`:r.total>r.rows.length?`Showing the top ${r.rows.length} of ${r.total} players.`:'';
+  }catch(e){if(t!==turn||!live())return;if(e.code==='who'||e.code==='no-group'){who='';draw();oops(e.message);if(e.code==='who')return fill()}$('rows').innerHTML=`<li class="none">${esc(e.message)}</li>`}}
+const suggest=async()=>{names=null;chosen='';draw();names=await api({do:'names'});draw()};
+const enter=async code=>{const r=await api({do:'joinGroup',code});ID.groups=r.groups;keepId();who=r.code;when='today';mode='';invite=peek=null;if(location.hash.startsWith('#join-'))history.replaceState(null,'','#leaderboards');draw();await fill()};
+const ACT={
+  start:async()=>{mode='join';await suggest()},more:suggest,key(){mode='key';draw();$('keyin').focus()},back(){mode='';chosen='';draw()},
+  async join(){const r=await api({do:'join',name:chosen,token:undefined});ID={token:r.token,name:r.name,groups:r.groups,sent:{}};keepId();mode='';chosen='';if(invite&&peek)return enter(peek.code).then(sync).then(fill);draw();await sync();await fill()},
+  async usekey(){const token=$('keyin').value.trim();if(!token)return;let r;try{r=await api({do:'me',token})}catch(e){throw e.code==='who'?Error('That key isn\'t right. Copy it again from your other phone.'):e}ID={token,name:r.name,groups:r.groups,sent:{}};keepId();mode='';if(invite&&peek)return draw();draw();await sync();await fill()},
+  group:async()=>{mode='group';await suggest();$('panel').scrollIntoView({block:'nearest'})},
+  async newgroup(){const r=await api({do:'newGroup',name:chosen});ID.groups=r.groups;keepId();who=r.code;mode='';chosen='';draw();await fill();$('tools').scrollIntoView({block:'center',behavior:'smooth'})},
+  joincode:()=>enter($('codein').value.trim().toUpperCase()),accept:()=>enter(peek.code),decline(){invite=peek=null;history.replaceState(null,'','#leaderboards');draw()},
+  async invite(){const g=grp(),u=location.origin+location.pathname+'#join-'+g.code,b=document.querySelector('[data-act=invite]');try{await navigator.clipboard.writeText(`Join ${g.name} and compare our daily puzzle scores: ${u}`);b.textContent='Copied'}catch(e){oops('Couldn\'t copy it, so send them this link: '+u)}},
+  async leave(){if(sure!=='leave'){arm('leave');return}sure=false;const r=await api({do:'leaveGroup',code:who});ID.groups=r.groups;keepId();who='';draw();await fill()},
+  async showkey(){if(mode==='showkey'){const b=document.querySelector('[data-act=showkey]');try{await navigator.clipboard.writeText(ID.token);b.textContent='Copied'}catch(e){}}else{mode='showkey';draw()}},
+  async forget(){if(sure!=='forget'){arm('forget');return}sure=false;await api({do:'forget'});ID={};keepId();who='';mode='';draw();await fill()},
+};
+const arm=k=>{sure=k;draw();setTimeout(()=>{if(sure===k&&live()){sure=false;draw()}},5000)};
+document.querySelector('#stage main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.act)run(b,ACT[d.act]);else if(d.name){chosen=d.name;draw()}
+  else if('game' in d||'when' in d||'who' in d){if('game' in d){game=d.game;try{sessionStorage.setItem('board',game)}catch(x){}}if('when' in d)when=d.when;if('who' in d)who=d.who;oops('');draw();fill()}};
+document.querySelector('#stage main').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run(null,ACT[e.target.id==='keyin'?'usekey':'joincode'])}};
+draw();
+run(null,async()=>{if(invite){try{peek=await api({do:'peek',code:invite})}catch(e){invite=null;oops(e.message)}if(invite&&!ID.token)await suggest()}
+  if(ID.token){try{const r=await api({do:'me'});ID.name=r.name;ID.groups=r.groups;keepId();if(invite&&ID.groups.some(g=>g.code===invite)){who=invite;invite=peek=null;history.replaceState(null,'','#leaderboards')}await sync()}catch(e){oops(e.message)}}draw();await fill()});
+}
+
 function sixteen(sig){
 const KEY='sixteen.v1';
 let S={days:{},practice:null,mode:'daily',seen:false};
@@ -218,6 +336,7 @@ function resultPanel(g,text,extra){
   $('result').innerHTML=`<h2 id="rh" tabindex="-1">${g.score} <small>out of ${g.best}</small></h2>
   <p>${verdict(g.score/g.best)}</p>
   <textarea id="sharetext" readonly rows="${text.split('\n').length}" aria-label="Your result to share">${text}</textarea>
+  ${daily?'<div id="lb"></div>':''}
   <button class="go" id="copy">Copy result</button>
   ${daily?`<form id="ff"><label for="friend">Your friend's score today</label><div><input id="friend" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${f??''}"><button>Compare</button></div><p aria-live="polite">${vs}</p></form>
   <dl><div><dt>Played</dt><dd>${done.length}</dd></div><div><dt>Average</dt><dd>${avg}</dd></div><div><dt>Won</dt><dd>${w}</dd></div><div><dt>Lost</dt><dd>${l}</dd></div><div><dt>Drawn</dt><dd>${dr}</dd></div></dl>`:''}
@@ -230,6 +349,7 @@ function resultPanel(g,text,extra){
   $('again').onclick=()=>{newPractice();scrollTo(0,0)};
   if($('todaybtn'))$('todaybtn').onclick=()=>{S.mode='daily';open_();scrollTo(0,0)};
   if($('ff'))$('ff').onsubmit=e=>{e.preventDefault();const v=$('friend').value.trim();g.friend=/^\d{1,3}$/.test(v)?+v:null;save();resultPanel(g,text,extra)};
+  if(daily)standing(KEY,g.n);
 }
 const help=$('help');$('helpbtn').onclick=()=>help.showModal();
 help.addEventListener('close',()=>{S.seen=true;save()});help.onclick=e=>{if(e.target===help)help.close()};
@@ -297,6 +417,7 @@ function resultPanel(g,text,extra){
   $('result').innerHTML=`<h2 id="rh" tabindex="-1">${g.score} <small>out of ${g.best}</small></h2>
   <p>${verdict(g.score/g.best)}</p>
   <textarea id="sharetext" readonly rows="${text.split('\n').length}" aria-label="Your result to share">${text}</textarea>
+  ${daily?'<div id="lb"></div>':''}
   <button class="go" id="copy">Copy result</button>
   ${daily?`<form id="ff"><label for="friend">Your friend's score today</label><div><input id="friend" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${f??''}"><button>Compare</button></div><p aria-live="polite">${vs}</p></form>
   <dl><div><dt>Played</dt><dd>${done.length}</dd></div><div><dt>Average</dt><dd>${avg}</dd></div><div><dt>Won</dt><dd>${w}</dd></div><div><dt>Lost</dt><dd>${l}</dd></div><div><dt>Drawn</dt><dd>${dr}</dd></div></dl>`:''}
@@ -309,6 +430,7 @@ function resultPanel(g,text,extra){
   $('again').onclick=()=>{newPractice();scrollTo(0,0)};
   if($('todaybtn'))$('todaybtn').onclick=()=>{S.mode='daily';open_();scrollTo(0,0)};
   if($('ff'))$('ff').onsubmit=e=>{e.preventDefault();const v=$('friend').value.trim();g.friend=/^\d{1,3}$/.test(v)?+v:null;save();resultPanel(g,text,extra)};
+  if(daily)standing(KEY,g.n);
 }
 const help=$('help');$('helpbtn').onclick=()=>help.showModal();
 help.addEventListener('close',()=>{S.seen=true;save()});help.onclick=e=>{if(e.target===help)help.close()};
@@ -384,21 +506,24 @@ async function start(){try{if(!WORDS){const r=await fetch('words.json');if(!r.ok
 start();
 }
 
-function home(){const d=['sixteen','snowball'].map(g=>{const p=load(g+'.v1')?.days?.[today()];$('st-'+g).textContent=p?.done?`${p.score} / ${p.best}`:p?'Carry on':'Play today\'s';return p});
+function home(){if(API){$('lbs').hidden=$('privlb').hidden=false;$('priv').hidden=true;$('lbsub').textContent=ID.token?`Playing as ${ID.name}`:'Join in and compare scores with friends';sync().catch(()=>{})}
+  const d=['sixteen','snowball'].map(g=>{const p=load(g+'.v1')?.days?.[today()];$('st-'+g).textContent=p?.done?`${p.score} / ${p.best}`:p?'Carry on':'Play today\'s';return p});
   const both=d.every(p=>p?.done&&p.text);$('both').hidden=!both;if(both)$('bothtext').value=d.map(p=>p.text.replace(/^Sixteen/,'Rowlumn').replace(/^Snowball/,'Snowbellish')).join('\n\n')}
 $('mini').innerHTML=[3,4,5,6,0,8,8,0,2,0,7,1,2,2,0,0].map(n=>n?`<i class="f" style="background:${['','#ff7a66','#ff9f45','#ffd84d','#b2dd55','#4fcfa9','#55c1ee','#98a2ff','#dd8df0'][n]}">${n}</i>`:'<i></i>').join('');
 $('bothcopy').onclick=async e=>{let ok=false;try{await navigator.clipboard.writeText($('bothtext').value);ok=true}catch(x){$('bothtext').focus();$('bothtext').select();try{ok=document.execCommand('copy')}catch(y){}}e.target.textContent=ok?'Copied':'Select the text above and copy it';setTimeout(()=>{e.target.textContent='Copy both results'},2500)};
 // two taps to clear, so nobody loses their scores by accident
 let sure=0;const calm=()=>{clearTimeout(sure);sure=0;$('clear').textContent='Clear my scores'};
 $('clear').onclick=()=>{if(!sure){$('cleared').hidden=true;$('clear').textContent='Tap again to delete everything';sure=setTimeout(calm,5000);return}
-  calm();MEM={};let ok=true;try{for(const k in OTHER)localStorage.removeItem(k)}catch(e){ok=false}home();$('cleared').textContent=ok?'Your scores and games on this device have been deleted.':'Your browser blocked this. Clear this site\'s data in your browser settings instead.';$('cleared').hidden=false};
+  calm();MEM={};let ok=true;try{for(const k in OTHER)localStorage.removeItem(k)}catch(e){ok=false}home();$('cleared').textContent=ok?'Your scores and games on this device have been deleted.'+(ID.token?' Leaderboard scores stay until you delete them in Leaderboards.':''):'Your browser blocked this. Clear this site\'s data in your browser settings instead.';$('cleared').hidden=false};
 // one view at a time: leaving a game removes it and its listeners
 // Rowlumn was first called Sixteen and Snowbellish was Snowball. The old names stay inside the code,
 // in saved scores and in the daily seeds, so nobody's puzzles or scores changed; old links still work.
 const GAMES={sixteen,snowball},ROUTES={rowlumn:'sixteen',snowbellish:'snowball',sixteen:'sixteen',snowball:'snowball'};let ctl=null;
 // opened from daily.html: the back arrow returns there
 const daily=()=>{try{return sessionStorage.getItem('daily')==='1'}catch(e){return false}};
-function route(){const v=location.hash.slice(1);ctl?.abort();ctl=null;$('stage').replaceChildren();const g=Object.hasOwn(ROUTES,v)?ROUTES[v]:'';$('home').hidden=!!g;
+function route(){const v=location.hash.slice(1);ctl?.abort();ctl=null;$('stage').replaceChildren();const g=Object.hasOwn(ROUTES,v)?ROUTES[v]:'',m=/^join-([a-z0-9]{6})$/i.exec(v);
+  if(API&&(v==='leaderboards'||m)){$('home').hidden=true;ctl=new AbortController;$('stage').append($('t-boards').content.cloneNode(true));if(daily())$('back').href='daily.html';boards(ctl.signal,m&&m[1].toUpperCase());scrollTo(0,0);return}
+  $('home').hidden=!!g;
   if(g){ctl=new AbortController;$('stage').append($('t-'+g).content.cloneNode(true));if(daily()){$('back').href='daily.html';$('back').setAttribute('aria-label','Back to my daily puzzles')}GAMES[g](ctl.signal)}else{try{sessionStorage.removeItem('daily')}catch(e){}home()}scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()});
