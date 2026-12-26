@@ -11,7 +11,7 @@ Play at https://christophyy95.github.io/brace-of-puzzles/
 
 ## Leaderboards
 
-`server/` is a small Cloudflare Worker with a D1 database. Cloudflare builds it from this repo using `wrangler.jsonc` and creates the database on the first deploy. It works out every score from the player's moves, using the same `words.json` as the site, and only accepts one score per player per puzzle.
+`server/` is a small Cloudflare Worker with a D1 database, set up by `wrangler.jsonc` and `server/schema.sql`. It isn't deployed automatically: after changing it, run `npx wrangler deploy`. It works out every score from the player's moves, reads the word list from the live site, and only accepts one score per player per puzzle.
 
 The site finds it through the `API` address in `index.html`. If that is empty, leaderboards are hidden and the games work as normal.
 

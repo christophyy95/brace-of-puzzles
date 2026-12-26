@@ -1,7 +1,6 @@
 // Leaderboards for Brace of Puzzles.
 // Stores only: a made-up name, daily scores, running totals, friend groups and the last day played.
 // Scores are worked out here from the player's moves, so a made-up score can't be sent.
-import WORDS from '../words.json';
 
 const DAY1 = Date.UTC(2026, 11, 23), TOP = 20, MIN_GAMES = 3, MAX_GROUPS = 10, MAX_MEMBERS = 50;
 const dayNow = () => Math.floor((Date.now() - DAY1) / 864e5) + 1;
@@ -18,16 +17,23 @@ function rowlumn(day, p) {
   let t = 0; for (let i = 0; i < 4; i++) t += PTS[hand([0, 1, 2, 3].map(j => g[i * 4 + j]))] + PTS[hand([0, 1, 2, 3].map(j => g[j * 4 + i]))];
   return t;
 }
-const EVERY = ' ' + WORDS.everyday + ' ', RARER = ' ' + WORDS.rarer + ' ', V = {};
+// the word list comes from the website itself, so the two always match
+let words = null;
+async function getWords(env) {
+  if (words) return words;
+  const r = await fetch(env.WORDS, { cf: { cacheTtl: 3600, cacheEverything: true } }); if (!r.ok) throw Error('word list ' + r.status);
+  const j = await r.json(); return words = { starts: j.starts, all: ' ' + j.everyday + ' ' + j.rarer + ' ' };
+}
+const V = {};
 for (const [v, l] of [[1, 'aeinorst'], [2, 'dlugcmhp'], [3, 'bfvwyk'], [5, 'jqxz']]) for (const c of l) V[c] = v;
-function snowbellish(day, p) {
+async function snowbellish(day, p, env) {
   const w = p?.words, h = p?.hints; if (!Array.isArray(w) || !w.length || w.length > 8 || !Number.isInteger(h) || h < 0 || h > 99) return null;
-  const n = WORDS.starts.length; if (w[0] !== shuffle(WORDS.starts, rng('snowball' + Math.floor((day - 1) / n)))[(day - 1) % n]) return null;
+  const W = await getWords(env), n = W.starts.length; if (w[0] !== shuffle(W.starts, rng('snowball' + Math.floor((day - 1) / n)))[(day - 1) % n]) return null;
   let t = 0;
   for (let i = 1; i < w.length; i++) {
     const q = w[i]; if (typeof q !== 'string' || !/^[a-z]{4,10}$/.test(q) || q.length !== w[i - 1].length + 1) return null;
     const left = [...q]; for (const c of w[i - 1]) { const k = left.indexOf(c); if (k < 0) return null; left.splice(k, 1) }
-    if (!EVERY.includes(` ${q} `) && !RARER.includes(` ${q} `)) return null;
+    if (!W.all.includes(` ${q} `)) return null;
     t += q.length * V[left[0]];
   }
   return Math.max(0, t - 5 * h);
@@ -45,16 +51,7 @@ const okGroup = n => { const m = /^The (\w+) (\w+)$/.exec(n || ''); return !!m &
 const CODE = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', random = (n, set) => Array.from(crypto.getRandomValues(new Uint32Array(n)), x => set[x % set.length]).join('');
 const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
 
-/* ---- database ---- */
-let ready;
-const setup = db => ready ||= db.batch([
-  'CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, key TEXT NOT NULL, name TEXT NOT NULL UNIQUE, seen INTEGER NOT NULL, rn INTEGER NOT NULL DEFAULT 0, rs INTEGER NOT NULL DEFAULT 0, sn INTEGER NOT NULL DEFAULT 0, ss INTEGER NOT NULL DEFAULT 0)',
-  'CREATE TABLE IF NOT EXISTS scores (game TEXT NOT NULL, day INTEGER NOT NULL, player TEXT NOT NULL, score INTEGER NOT NULL, PRIMARY KEY (game, day, player)) WITHOUT ROWID',
-  'CREATE INDEX IF NOT EXISTS by_score ON scores (game, day, score DESC)',
-  'CREATE TABLE IF NOT EXISTS groups (code TEXT PRIMARY KEY, name TEXT NOT NULL)',
-  'CREATE TABLE IF NOT EXISTS members (code TEXT NOT NULL, player TEXT NOT NULL, PRIMARY KEY (code, player)) WITHOUT ROWID',
-  'CREATE INDEX IF NOT EXISTS by_player ON members (player)',
-].map(q => db.prepare(q))).catch(e => { ready = null; throw e });
+/* ---- database (tables are in schema.sql) ---- */
 class Oops extends Error { constructor(code) { super(code); this.code = code } }
 
 async function removePlayer(db, id) {
@@ -82,9 +79,9 @@ const DO = {
     return { token: `${id}-${key}`, name: b.name, groups: [] };
   },
   async me(b, db, me) { return { name: me.name, groups: await groupsOf(db, me.id) } },
-  async submit(b, db, me) {
+  async submit(b, db, me, env) {
     const g = needGame(b), now = dayNow(); if (!Number.isInteger(b.day) || b.day < 1 || Math.abs(b.day - now) > 1) throw new Oops('closed');
-    const score = g.check(b.day, b.play); if (score == null) throw new Oops('bad');
+    const score = await g.check(b.day, b.play, env); if (score == null) throw new Oops('bad');
     const r = await db.prepare('INSERT OR IGNORE INTO scores (game,day,player,score) VALUES (?,?,?,?)').bind(b.game, b.day, me.id, score).run();
     if (r.meta.changes) await db.prepare(`UPDATE players SET ${g.n}=${g.n}+1, ${g.s}=${g.s}+?, seen=? WHERE id=?`).bind(score, now, me.id).run();
     const [mine, total] = await db.batch([db.prepare('SELECT score,(SELECT COUNT(*) FROM scores o WHERE o.game=s.game AND o.day=s.day AND o.score>s.score)+1 AS rank FROM scores s WHERE game=? AND day=? AND player=?').bind(b.game, b.day, me.id), db.prepare('SELECT COUNT(*) AS n FROM scores WHERE game=? AND day=?').bind(b.game, b.day)]);
@@ -132,7 +129,7 @@ const OPEN = new Set(['names', 'join', 'board', 'peek']); // the rest need a pla
 
 export default {
   // runs every morning (see crons in wrangler.jsonc)
-  async scheduled(event, env) { await setup(env.DB); await tidy(env.DB) },
+  async scheduled(event, env) { await tidy(env.DB) },
   async fetch(req, env) {
     const from = req.headers.get('Origin'), ok = from === env.SITE;
     const send = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', Vary: 'Origin', ...(ok ? { 'Access-Control-Allow-Origin': from } : {}) } });
@@ -143,11 +140,10 @@ export default {
       const text = await req.text(); if (text.length > 2000) throw new Oops('bad');
       let b; try { b = JSON.parse(text) } catch { throw new Oops('bad') }
       if (!b || typeof b !== 'object' || !Object.hasOwn(DO, b.do)) throw new Oops('bad');
-      await setup(env.DB);
       let me = null;
       if (typeof b.token === 'string') { const [id, key] = b.token.split('-'); me = id && key ? await env.DB.prepare('SELECT * FROM players WHERE id=? AND key=?').bind(id, await hash(key)).first() : null; if (!me) throw new Oops('who') }
       if (!me && !OPEN.has(b.do)) throw new Oops('who');
-      return send(await DO[b.do](b, env.DB, me));
+      return send(await DO[b.do](b, env.DB, me, env));
     } catch (e) { if (e instanceof Oops) return send({ error: e.code }, 400); console.error(e); return send({ error: 'broken' }, 500) }
   },
 };

@@ -1,11 +1,13 @@
 {
-  // The leaderboard service. Cloudflare builds this repo and creates the database (DB) on the first deploy.
-  "name": "brace-of-puzzles",
+  // The leaderboard service: https://leaderboards.brace-of-puzzles.workers.dev
+  // Database tables are in server/schema.sql. SITE is the only website allowed to use the service.
+  "name": "leaderboards",
   "main": "server/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "preview_urls": false,
   "triggers": { "crons": ["0 4 * * *"] },
-  "vars": { "SITE": "https://christophyy95.github.io" },
-  "d1_databases": [{ "binding": "DB" }],
+  "vars": { "SITE": "https://christophyy95.github.io", "WORDS": "https://christophyy95.github.io/brace-of-puzzles/words.json" },
+  "d1_databases": [{ "binding": "DB", "database_name": "brace-of-puzzles", "database_id": "315705ac-440b-4bd3-a332-a21f8780acbb" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "2312", "simple": { "limit": 100, "period": 60 } }]
 }

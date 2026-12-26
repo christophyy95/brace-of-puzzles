@@ -246,7 +246,7 @@ const OTHER={'sixteen.v1':{id:'snowbellish',name:'Snowbellish',key:'snowball.v1'
 
 /* ---- leaderboards ---- */
 // The address of the leaderboard service (see server/). While this is empty, leaderboards stay hidden.
-const API='';
+const API='https://leaderboards.brace-of-puzzles.workers.dev/';
 const PKEY='player.v1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let ID=(()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}})();
 const keepId=()=>{try{localStorage.setItem(PKEY,JSON.stringify(ID))}catch(e){}};
